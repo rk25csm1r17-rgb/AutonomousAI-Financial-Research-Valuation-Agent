@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fin-agent"
+version = "0.1.0"
+description = "Autonomous AI Financial Research & Valuation Agent using LangGraph, PostgreSQL/pgvector, Redis, ML forecasting, and deterministic DCF valuation."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.8.0",
+    "pydantic-settings>=2.4.0",
+    "sqlalchemy>=2.0.32",
+    "psycopg[binary]>=3.2.0",
+    "pgvector>=0.3.2",
+    "redis>=5.0.8",
+    "httpx>=0.27.0",
+    "beautifulsoup4>=4.12.3",
+    "pdfplumber>=0.11.4",
+    "pymupdf>=1.24.9",
+    "pypdf>=4.3.1",
+    "numpy>=1.26.4",
+    "pandas>=2.2.2",
+    "scikit-learn>=1.5.1",
+    "langgraph>=0.2.28",
+    "openai>=1.45.0",
+    "anthropic>=0.34.2",
+    "langfuse>=2.50.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "reportlab>=4.2.2",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+fin-agent = "fin_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
